@@ -1,0 +1,10 @@
+[server]
+port = 8521
+
+[theme]
+base = "dark"
+primaryColor = "#38BDF8"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#111C36"
+textColor = "#F1F5F9"
+font = "sans serif"

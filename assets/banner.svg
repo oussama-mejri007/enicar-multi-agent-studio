@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="100%" height="310" role="img" aria-label="ENICar Multi-Agent Studio — Oussama Mejri, ENICarthage">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#13263d"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#38bdf8" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="310" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="310" rx="18" fill="url(#dots)"/>
+
+  <circle cx="1060" cy="70" r="150" fill="#38bdf8" fill-opacity="0.07"/>
+  <circle cx="140" cy="260" r="120" fill="#34d399" fill-opacity="0.06"/>
+
+  <rect x="48" y="36" width="110" height="4" rx="2" fill="url(#barGrad)"/>
+
+  <text x="48" y="84" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">
+    ENICar Multi-Agent Studio
+  </text>
+  <text x="48" y="118" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16.5" fill="#94a3b8">
+    LangGraph 5-Agent Research Pipeline · Hybrid Ollama + OpenAI/Agnes · Deterministic Source Scoring
+  </text>
+
+  <!-- 5 Agents Flow -->
+  <g transform="translate(48, 148)">
+    <rect x="0" y="0" width="148" height="68" rx="10" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="14" y="27" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">1. Planner</text>
+    <text x="14" y="48" font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Sub-questions</text>
+
+    <path d="M 154 34 L 172 34" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="170,29 179,34 170,39" fill="#38bdf8"/>
+
+    <rect x="184" y="0" width="156" height="68" rx="10" fill="url(#cardBg)" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="198" y="27" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#22d3ee">2. Researcher</text>
+    <text x="198" y="48" font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Parallel Web + arXiv</text>
+
+    <path d="M 346 34 L 364 34" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="362,29 371,34 362,39" fill="#22d3ee"/>
+
+    <rect x="376" y="0" width="148" height="68" rx="10" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="390" y="27" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#34d399">3. Critic</text>
+    <text x="390" y="48" font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Trust Score &amp; Gaps</text>
+
+    <path d="M 530 34 L 548 34" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="546,29 555,34 546,39" fill="#34d399"/>
+
+    <rect x="560" y="0" width="148" height="68" rx="10" fill="url(#cardBg)" stroke="#a78bfa" stroke-opacity="0.5"/>
+    <text x="574" y="27" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#a78bfa">4. Reflector</text>
+    <text x="574" y="48" font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Bounded Loop Gate</text>
+
+    <path d="M 714 34 L 732 34" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="730,29 739,34 730,39" fill="#a78bfa"/>
+
+    <rect x="744" y="0" width="148" height="68" rx="10" fill="url(#cardBg)" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="758" y="27" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fbbf24">5. Writer</text>
+    <text x="758" y="48" font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Cited MD &amp; PDF</text>
+  </g>
+
+  <!-- Author Badge -->
+  <g transform="translate(960, 148)">
+    <rect x="0" y="0" width="192" height="68" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="16" y="27" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Oussama Mejri</text>
+    <text x="16" y="48" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#38bdf8">ENICarthage Student</text>
+  </g>
+
+  <text x="48" y="272" font-family="Segoe UI, sans-serif" font-size="12" fill="#64748b">
+    MIT License · Python 3.11+ · Streamlit Port 8521 · github.com/oussama-mejri007/enicar-multi-agent-studio
+  </text>
+</svg>
