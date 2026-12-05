@@ -68,7 +68,7 @@ def writer_node(state: ResearchState) -> dict:
     title = f"# Research Report: {state.get('query', 'Untitled')}"
 
     try:
-        provider = state.get("reasoning_provider", "OpenAI GPT")
+        provider = state.get("reasoning_provider", config.DEFAULT_REASONING_PROVIDER)
         llm = get_reasoning_llm(provider, temperature=0.3)
         response = llm.invoke([("system", SYSTEM_PROMPT), ("human", human_prompt)])
         body = (response.content or "").strip()

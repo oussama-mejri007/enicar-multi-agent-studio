@@ -262,7 +262,7 @@ def main() -> None:
         <div class="enicar-hero">
             <span class="enicar-badge">LangGraph Multi-Agent Pipeline · ENICarthage</span>
             <h1>🔬 ENICar Multi-Agent Studio</h1>
-            <p>Planner → Parallel Researcher → Critic → Reflector → Writer · Local Ollama + OpenAI / Agnes</p>
+            <p>Planner → Parallel Researcher → Critic → Reflector → Writer · Local Ollama + Groq / OpenAI / Agnes</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -282,11 +282,15 @@ def main() -> None:
             index=config.REASONING_PROVIDERS.index(config.DEFAULT_REASONING_PROVIDER),
         )
 
-    reasoning_key_set = (
-        config.AGNES_API_KEY if reasoning_provider == "Agnes 2.5 Flash" else config.OPENAI_API_KEY
+    provider_keys = {
+        "Groq": ("GROQ_API_KEY", config.GROQ_API_KEY),
+        "Agnes 2.5 Flash": ("AGNES_API_KEY", config.AGNES_API_KEY),
+        "OpenAI GPT": ("OPENAI_API_KEY", config.OPENAI_API_KEY),
+    }
+    env_name, reasoning_key_set = provider_keys.get(
+        reasoning_provider, ("OPENAI_API_KEY", config.OPENAI_API_KEY)
     )
     if not reasoning_key_set:
-        env_name = "AGNES_API_KEY" if reasoning_provider == "Agnes 2.5 Flash" else "OPENAI_API_KEY"
         st.warning(f"{env_name} is not set. Planning, critique, and final synthesis need it — see .env.example.")
 
     uploaded_pdf = st.file_uploader("Optional: upload a reference PDF", type=["pdf"])

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+import config
 from llm import get_reasoning_llm
 from state import ResearchState
 from tools.credibility import score_source
@@ -69,7 +70,7 @@ def critic_node(state: ResearchState) -> dict:
         "Sources gathered:\n" + "\n".join(digest_lines)
     )
 
-    provider = state.get("reasoning_provider", "OpenAI GPT")
+    provider = state.get("reasoning_provider", config.DEFAULT_REASONING_PROVIDER)
     llm = get_reasoning_llm(provider, temperature=0.1).with_structured_output(CritiqueOutput)
     try:
         result: CritiqueOutput = llm.invoke([("system", SYSTEM_PROMPT), ("human", human_prompt)])

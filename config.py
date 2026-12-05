@@ -12,6 +12,10 @@ from dotenv import load_dotenv
 # OPENAI_BASE_URL keeps using those values untouched.
 load_dotenv()
 
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
@@ -20,10 +24,15 @@ AGNES_API_KEY = os.environ.get("AGNES_API_KEY", "")
 AGNES_BASE_URL = os.environ.get("AGNES_BASE_URL", "https://apihub.agnes-ai.com/v1")
 AGNES_MODEL = os.environ.get("AGNES_MODEL", "agnes-2.5-flash")
 
-# Both reasoning backends are OpenAI-compatible; the UI lets the user pick
+# All reasoning backends are OpenAI-compatible; the UI lets the user pick
 # which one drives planner/critic/writer.
-REASONING_PROVIDERS = ["OpenAI GPT", "Agnes 2.5 Flash"]
-DEFAULT_REASONING_PROVIDER = "Agnes 2.5 Flash" if AGNES_API_KEY else "OpenAI GPT"
+REASONING_PROVIDERS = ["Groq", "OpenAI GPT", "Agnes 2.5 Flash"]
+if GROQ_API_KEY or not (OPENAI_API_KEY or AGNES_API_KEY):
+    DEFAULT_REASONING_PROVIDER = "Groq"
+elif AGNES_API_KEY:
+    DEFAULT_REASONING_PROVIDER = "Agnes 2.5 Flash"
+else:
+    DEFAULT_REASONING_PROVIDER = "OpenAI GPT"
 
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 AVAILABLE_LOCAL_MODELS = ["llama3.1:8b", "qwen2.5:7b"]

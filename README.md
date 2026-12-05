@@ -147,10 +147,13 @@ ollama pull llama3.1:8b     # or qwen2.5:7b
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `OPENAI_API_KEY` | One reasoning key required | — | OpenAI-compatible API key for planner/critic/writer |
+| `GROQ_API_KEY` | One reasoning key required | — | Groq API key for planner/critic/writer (recommended default) |
+| `GROQ_BASE_URL` | No | `https://api.groq.com/openai/v1` | Groq OpenAI-compatible endpoint |
+| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Groq reasoning model |
+| `OPENAI_API_KEY` | Optional alternative | — | OpenAI-compatible API key |
 | `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | OpenAI-compatible endpoint |
-| `OPENAI_MODEL` | No | `gpt-4o-mini` | Reasoning model name |
-| `AGNES_API_KEY` | One reasoning key required | — | API key for Agnes 2.5 Flash backend |
+| `OPENAI_MODEL` | No | `gpt-4o-mini` | OpenAI reasoning model |
+| `AGNES_API_KEY` | Optional alternative | — | API key for Agnes 2.5 Flash backend |
 | `AGNES_BASE_URL` | No | `https://apihub.agnes-ai.com/v1` | Agnes AI endpoint |
 | `AGNES_MODEL` | No | `agnes-2.5-flash` | Agnes model name |
 | `OLLAMA_BASE_URL` | No | `http://localhost:11434` | Local Ollama server URL |

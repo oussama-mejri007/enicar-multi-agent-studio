@@ -8,29 +8,22 @@ from langchain_openai import ChatOpenAI
 import config
 
 
-def get_reasoning_llm(provider: str = "OpenAI GPT", temperature: float = 0.2) -> ChatOpenAI:
-    """Planner / critic / writer model. Both backends are OpenAI-compatible APIs."""
-    if provider == "Agnes 2.5 Flash":
-        if not config.AGNES_API_KEY:
-            raise RuntimeError(
-                "AGNES_API_KEY is not set. Export it or add it to a .env file (see .env.example)."
-            )
-        return ChatOpenAI(
-            model=config.AGNES_MODEL,
-            base_url=config.AGNES_BASE_URL,
-            api_key=config.AGNES_API_KEY,
-            temperature=temperature,
-            timeout=config.REASONING_TIMEOUT_SECONDS,
-        )
-
-    if not config.OPENAI_API_KEY:
+def get_reasoning_llm(provider: str = "Groq", temperature: float = 0.2) -> ChatOpenAI:
+    """Planner / critic / writer model. All backends expose OpenAI-compatible APIs."""
+    providers = {
+        "Groq": ("GROQ_API_KEY", config.GROQ_API_KEY, config.GROQ_BASE_URL, config.GROQ_MODEL),
+        "Agnes 2.5 Flash": ("AGNES_API_KEY", config.AGNES_API_KEY, config.AGNES_BASE_URL, config.AGNES_MODEL),
+        "OpenAI GPT": ("OPENAI_API_KEY", config.OPENAI_API_KEY, config.OPENAI_BASE_URL, config.OPENAI_MODEL),
+    }
+    env_name, api_key, base_url, model = providers.get(provider, providers["OpenAI GPT"])
+    if not api_key:
         raise RuntimeError(
-            "OPENAI_API_KEY is not set. Export it or add it to a .env file (see .env.example)."
+            f"{env_name} is not set. Export it or add it to a .env file (see .env.example)."
         )
     return ChatOpenAI(
-        model=config.OPENAI_MODEL,
-        base_url=config.OPENAI_BASE_URL,
-        api_key=config.OPENAI_API_KEY,
+        model=model,
+        base_url=base_url,
+        api_key=api_key,
         temperature=temperature,
         timeout=config.REASONING_TIMEOUT_SECONDS,
     )
