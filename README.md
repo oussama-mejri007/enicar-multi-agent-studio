@@ -149,7 +149,7 @@ ollama pull llama3.1:8b     # or qwen2.5:7b
 |---|---|---|---|
 | `GROQ_API_KEY` | One reasoning key required | — | Groq API key for planner/critic/writer (recommended default) |
 | `GROQ_BASE_URL` | No | `https://api.groq.com/openai/v1` | Groq OpenAI-compatible endpoint |
-| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Groq reasoning model |
+| `GROQ_MODEL` | No | `openai/gpt-oss-120b` | Groq reasoning model |
 | `OPENAI_API_KEY` | Optional alternative | — | OpenAI-compatible API key |
 | `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | OpenAI-compatible endpoint |
 | `OPENAI_MODEL` | No | `gpt-4o-mini` | OpenAI reasoning model |
